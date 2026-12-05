@@ -1,4 +1,4 @@
-# @marcbachmann/cel-js [![npm version](https://img.shields.io/npm/v/@marcbachmann/cel-js.svg)](https://www.npmjs.com/package/@marcbachmann/cel-js) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+# @marcbachmann/cel-js [![npm version](https://img.shields.io/npm/v/@marcbachmann/cel-js.svg)](https://www.npmjs.com/package/@marcbachmann/cel-js) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [![ARL check](https://arlcoin.io/api/v1/verifications/0x7fcce9b5eb1f6438ebdade6a667f013baf6a1cabc4a597b41e44a3d667bac286/badge.svg)](https://arlcoin.io/verify/?id=0x7fcce9b5eb1f6438ebdade6a667f013baf6a1cabc4a597b41e44a3d667bac286)
 
 A high-performance, zero-dependency implementation of the [Common Expression Language (CEL)](https://github.com/google/cel-spec) in JavaScript.
 
