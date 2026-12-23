@@ -69,16 +69,27 @@ describe('built-in functions', () => {
     })
 
     test('parses duration string', () => {
-      expectEval('duration("1h").getMilliseconds()', 3600000n)
-      expectEval('duration("1h1h").getMilliseconds()', 7200000n)
-      expectEval('duration("1.5h").getMilliseconds()', 5400000n)
-      expectEval('duration("2m").getMilliseconds()', 120000n)
-      expectEval('duration("2.5m").getMilliseconds()', 150000n)
-      expectEval('duration("30s").getMilliseconds()', 30000n)
-      expectEval('duration("30.5s").getMilliseconds()', 30500n)
+      expectEval('duration("1h") == duration("3600000ms")', true)
+      expectEval('duration("1h1h") == duration("7200000ms")', true)
+      expectEval('duration("1.5h") == duration("5400000ms")', true)
+      expectEval('duration("2m") == duration("120000ms")', true)
+      expectEval('duration("2.5m") == duration("150000ms")', true)
+      expectEval('duration("30s") == duration("30000ms")', true)
+      expectEval('duration("30.5s") == duration("30500ms")', true)
+      expectEval('duration("1ms") == duration("0.001s")', true)
+      expectEval('duration("1h2s3m.1m") == duration("3788000ms")', true)
+      expectEval('duration("-1h2s3m.1m") == duration("-3788000ms")', true)
+    })
+
+    test('getMilliseconds returns the milliseconds component', () => {
+      expectEval('duration("123.321456789s").getMilliseconds()', 321n)
+      expectEval('duration("1.234s").getMilliseconds()', 234n)
+      expectEval('duration("1.5s").getMilliseconds()', 500n)
+      expectEval('duration("1h").getMilliseconds()', 0n)
       expectEval('duration("1ms").getMilliseconds()', 1n)
-      expectEval('duration("1h2s3m.1m").getMilliseconds()', 3788000n)
-      expectEval('duration("-1h2s3m.1m").getMilliseconds()', -3788000n)
+      expectEval('duration("-1.5s").getMilliseconds()', -500n)
+      expectEval('(duration("1s") - duration("1.5s")).getMilliseconds()', -500n)
+      expectEval('(duration("1s") + duration("1s1ms")).getMilliseconds()', 1n)
     })
 
     test('equality', () => {
@@ -115,9 +126,9 @@ describe('built-in functions', () => {
 
     test('addition of durations', () => {
       assert.ok(evaluate('duration("1h") + duration("1h")') instanceof Duration)
-      expectEval('(duration("1h") + duration("1h")).getMilliseconds()', 7200000n)
-      expectEval('(duration("1h") + duration("30m")).getMilliseconds()', 5400000n)
-      expectEval('(duration("1s") + duration("1s1ms")).getMilliseconds()', 2001n)
+      expectEval('(duration("1h") + duration("1h")) == duration("7200000ms")', true)
+      expectEval('(duration("1h") + duration("30m")) == duration("5400000ms")', true)
+      expectEval('(duration("1s") + duration("1s1ms")) == duration("2001ms")', true)
     })
 
     test('addition of timestamp and duration', () => {
