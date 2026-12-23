@@ -51,8 +51,8 @@
     "benchmark": "node --expose-gc --allow-natives-syntax benchmark/index.js"
   },
   "devDependencies": {
-    "eslint-config-prettier": "^10.1.5",
-    "globals": "^17.0.0"
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.1"
   },
   "engines": {
     "node": ">=20.19.0"
