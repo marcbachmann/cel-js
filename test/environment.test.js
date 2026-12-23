@@ -381,4 +381,26 @@ describe('Environment', () => {
       assert.deepStrictEqual(Object.fromEntries(result[0]), {name: 'Alice', age: 30n})
     })
   })
+
+  describe('regexEngine option', () => {
+    test('defaults to undefined', () => {
+      assert.strictEqual(new Environment().opts.regexEngine, undefined)
+    })
+
+    test('accepts a function engine', () => {
+      const engine = (p) => new RegExp(p)
+      const env = new Environment({regexEngine: engine})
+      assert.strictEqual(env.opts.regexEngine, engine)
+    })
+
+    test('rejects a non-function engine', () => {
+      assert.throws(() => new Environment({regexEngine: 123}), /Invalid option: regexEngine/)
+    })
+
+    test('child environment inherits the engine', () => {
+      const engine = (p) => new RegExp(p)
+      const child = new Environment({regexEngine: engine}).clone({})
+      assert.strictEqual(child.opts.regexEngine, engine)
+    })
+  })
 })

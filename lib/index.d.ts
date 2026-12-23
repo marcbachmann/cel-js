@@ -363,9 +363,22 @@ export interface EnvironmentOptions {
    * Enable experimental optional types (.?/.[]? chaining and optional.* helpers). Disabled by default.
    */
   enableOptionalTypes?: boolean
+  /**
+   * Optional RE2-compatible regex engine for `string.matches()`.
+   * A factory that compiles a pattern into an object with a `test(input)` method.
+   * When omitted, native `RegExp` is used. Supply an adapter (e.g. around `re2js`)
+   * to support RE2 syntax such as inline flags `(?i)`.
+   */
+  regexEngine?: RegexEngine | undefined
   /** Optional overrides for parser/evaluator structural limits */
   limits?: Partial<Limits>
 }
+
+/**
+ * Compiles a regex pattern into a matcher. `test` performs an unanchored search,
+ * matching native `RegExp.prototype.test` semantics (CEL `matches` is a search).
+ */
+export type RegexEngine = (pattern: string) => {test(input: string): boolean}
 
 export type ResolvedEnvironmentOptions = Omit<Required<EnvironmentOptions>, 'limits'> & {
   limits: Limits

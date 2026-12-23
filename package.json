@@ -21,7 +21,9 @@
   "license": "MIT",
   "author": "Marc Bachmann",
   "type": "module",
-  "bin": {"cel-evaluate": "./bin/cel-evaluate.js"},
+  "bin": {
+    "cel-evaluate": "./bin/cel-evaluate.js"
+  },
   "exports": {
     ".": {
       "types": "./lib/index.d.ts",
@@ -52,7 +54,8 @@
   },
   "devDependencies": {
     "eslint-config-prettier": "^10.1.5",
-    "globals": "^17.0.0"
+    "globals": "^17.0.0",
+    "re2js": "^2.10.0"
   },
   "engines": {
     "node": ">=20.19.0"

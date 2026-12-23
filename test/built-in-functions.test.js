@@ -1,6 +1,7 @@
 import {test, describe} from 'node:test'
 import {assert, evaluate, expectEval, expectEvalDeep, expectEvalThrows} from './helpers.js'
 import {Duration, UnsignedInt} from '../lib/functions.js'
+import {Environment} from '../lib/index.js'
 
 function expectUint(expr, expected, context) {
   const result = evaluate(expr, context)
@@ -356,6 +357,25 @@ describe('built-in functions', () => {
       expectEval('"hello".matches("H.*o")', false)
       expectEval('"hello".matches("l$")', false)
       expectEval('"hello".matches("^ello$")', false)
+    })
+
+    test('throws invalid_regular_expression for a native-invalid pattern', () => {
+      expectEvalThrows('"a".matches("(")', /invalid_regular_expression|Invalid regular expression/)
+    })
+
+    test('uses a custom regexEngine when provided', () => {
+      const env = new Environment({regexEngine: () => ({test: (s) => s === 'MATCHED'})})
+      assert.strictEqual(env.evaluate('"MATCHED".matches("anything")'), true)
+      assert.strictEqual(env.evaluate('"x".matches("anything")'), false)
+    })
+
+    test('surfaces a throwing regexEngine as invalid_regular_expression', () => {
+      const env = new Environment({
+        regexEngine: () => {
+          throw new Error('boom')
+        }
+      })
+      assert.throws(() => env.evaluate('"a".matches("b")'), /invalid_regular_expression|Invalid regular expression/)
     })
   })
 
