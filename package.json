@@ -56,11 +56,5 @@
   },
   "engines": {
     "node": ">=20.19.0"
-  },
-  "release": {
-    "extends": "@livingdocs/semantic-release-presets/npm-github-verify",
-    "branches": [
-      "main"
-    ]
   }
 }
