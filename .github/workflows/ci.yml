@@ -28,7 +28,7 @@ jobs:
           filter: tree:0
           persist-credentials: false
 
-      - uses: marcbachmann/relcut@8c85800b45a9fd25ea8472cb38555e250b2cdf47 # v1.0.4
+      - uses: marcbachmann/relcut@v1
         with:
           command: check
           branches: main
@@ -102,7 +102,7 @@ jobs:
         with:
           node-version: 24
 
-      - uses: marcbachmann/relcut@8c85800b45a9fd25ea8472cb38555e250b2cdf47 # v1.0.4
+      - uses: marcbachmann/relcut@v1
         with:
           branches: main
           publish: npm
