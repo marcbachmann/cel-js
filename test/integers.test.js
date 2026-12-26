@@ -120,6 +120,8 @@ describe('integer parsing edge cases', () => {
     expectEvalThrows('9223372036854775807 + 1', /integer overflow/)
     expectEvalThrows('-9223372036854775808 - 1', /integer overflow/)
     expectEvalThrows('4611686018427387905 * 2', /integer overflow/)
+    expectEvalThrows('-(-9223372036854775808)', /integer overflow/)
+    expectEvalThrows('-9223372036854775808 / -1', /integer overflow/)
   })
 })
 
