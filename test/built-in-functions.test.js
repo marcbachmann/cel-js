@@ -683,6 +683,9 @@ describe('built-in functions', () => {
       expectEvalThrows(`int(double('inf'))`, /integer overflow/)
       expectEvalThrows(`int(double('-inf'))`, /integer overflow/)
       expectEvalThrows(`int(double('nan'))`, /integer overflow/)
+      expectEvalThrows('int(9223372036854775808.0)', /integer overflow/)
+      expectEvalThrows('int(-1e19)', /integer overflow/)
+      expectEval('int(-9223372036854775808.0)', -9223372036854775808n)
     })
 
     test('throws invalid integer', () => {
