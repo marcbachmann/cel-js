@@ -92,6 +92,18 @@ describe('string literals and escapes', () => {
       assert.strictEqual(result.length, 3)
     })
 
+    test('should UTF-8 encode literal text but preserve escaped bytes', () => {
+      expectEval('b"ÿ" == b"\\303\\277"', true)
+      expectEval('b"ÿ" != b"\\xff"', true)
+      expectEval('B"""一\\x00😀\\377""".hex()', 'e4b88000f09f9880ff')
+    })
+
+    test('should reject invalid UTF-8 when converting bytes to a string', () => {
+      expectEvalThrows('string(b"\\000\\xff")', /invalid UTF-8/)
+      expectEvalThrows('b"\\xc3".string()', /invalid UTF-8/)
+      expectEval('string(b"\\xc3\\xbf")', 'ÿ')
+    })
+
     test('should handle bytes with escape sequences', () => {
       const result = evaluate('b"\\x41\\x42\\x43"')
       assert.ok(result instanceof Uint8Array, 'Should return Uint8Array')
