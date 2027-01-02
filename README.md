@@ -299,6 +299,37 @@ child.evaluate('isAdult(user) && user.age >= minAge', {
 
 **Supported Types:** `int`, `uint`, `double`, `string`, `bool`, `bytes`, `list`, `map`, `timestamp`, `duration`, `null_type`, `type`, `dyn`, or custom types
 
+### Regular Expression Engine
+
+`string.matches()` compiles its pattern with JavaScript's `RegExp`, which can backtrack for a very long time on patterns like `\d*\d*\d*\d*x`. `useRegExpEngine` replaces it for every environment, for example with a linear-time engine such as [re2js](https://www.npmjs.com/package/re2js). The function receives the pattern and returns an object with a `test(text)` method. An error it throws is reported as an invalid regular expression. Pass `null` to go back to `RegExp`.
+
+```javascript
+import {RE2JS} from 're2js'
+import {useRegExpEngine, evaluate} from '@marcbachmann/cel-js'
+
+useRegExpEngine((source) => {
+  const re = RE2JS.compile(source)
+  return {test: (text) => re.matcher(text).find()}
+})
+
+evaluate('"hello".matches("h.*o")') // true, matched by RE2
+```
+
+### Order Guard
+
+`useOrderGuard` decides whether two values are ordered at all before `<`, `<=`, `>` or `>=` compares them. The guard receives the left and right operands and the comparison's AST node; when it returns `false`, the comparison is `false`. Equality is not affected. Without a guard (the default, or after passing `null`), every comparison runs as usual.
+
+```javascript
+import {useOrderGuard, evaluate} from '@marcbachmann/cel-js'
+
+// Empty strings are neither before nor after anything
+useOrderGuard((left, right) => left !== '' && right !== '')
+
+evaluate('"" < "a"') // false
+evaluate('"a" >= ""') // false
+evaluate('"a" < "b"') // true
+```
+
 ### Type Checking
 
 Validate expressions before evaluation to catch type errors early:

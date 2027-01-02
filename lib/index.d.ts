@@ -329,6 +329,42 @@ export function check(expression: string): TypeCheckResult
 export function serialize(ast: ASTNode): string
 
 /**
+ * Set how string.matches() compiles its pattern.
+ * JavaScript's RegExp is used by default; passing null goes back to it.
+ *
+ * @param compile - Returns an object with a test(text) method for the given pattern source
+ *
+ * @example
+ * ```typescript
+ * import {RE2JS} from 're2js'
+ * useRegExpEngine((source) => {
+ *   const re = RE2JS.compile(source)
+ *   return {test: (text) => re.matcher(text).find()}
+ * })
+ * ```
+ */
+export function useRegExpEngine(
+  compile: ((source: string) => {test(text: string): boolean}) | null
+): void
+
+/**
+ * Set whether two values are ordered at all before <, <=, > or >= compares them.
+ * Values are always ordered by default; passing null goes back to that.
+ * A guard returning false makes the comparison false.
+ *
+ * @param guard - Receives the left and right operands and the operator's AST node
+ *
+ * @example
+ * ```typescript
+ * useOrderGuard((left, right) => left !== '' && right !== '')
+ * evaluate('"" < "a"') // false
+ * ```
+ */
+export function useOrderGuard(
+  guard: ((left: any, right: any, ast: ASTNode | undefined) => boolean) | null
+): void
+
+/**
  * Structural limits for parsing and evaluating CEL expressions.
  * All limits default to the minimums required by the CEL specification.
  */
